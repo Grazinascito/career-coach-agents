@@ -1,0 +1,73 @@
+@import "../styles/globals.css";
+
+/* ---------------------------------------------------------------------------
+ * PathPulse — BoardUI Token Overrides (Solid Brand Palette + Crisp Inter)
+ * --------------------------------------------------------------------------- */
+:root {
+  /* Official BoardUI Inter font variable */
+  --font-inter: 'Inter';
+
+  /* Solid neutral surfaces & high-contrast ink tokens */
+  --color-background-full: #F7F8F9;
+  --color-background-primary-default: #FFFFFF;
+  --color-background-primary-hover: #F7F8F9;
+  --color-background-primary-active: #EFEFF1;
+  --color-background-secondary-default: #F7F8F9;
+  --color-background-secondary-hover: #EFEFF1;
+  --color-background-tertiary-default: #F2F3F5;
+
+  /* Strong WCAG AA/AAA text hierarchy (zero washed-out gray) */
+  --color-text-primary: #0A0A0A;
+  --color-text-body: #18181B;
+  --color-text-secondary: #3F3F46;
+  --color-text-tertiary: #3F3F46;
+  --color-text-placeholder: #52525B;
+
+  --color-border-button-default: #E4E4E7;
+  --color-border-button-hover: #A1A1AA;
+  --color-border-button-active: #0A0A0A;
+  --color-separator-border: #E4E4E7;
+  --color-border-table: #E4E4E7;
+  --color-border-focus-ring: #0A0A0A;
+
+  /* Brand Mint solid accent */
+  --color-accent-400: #00DDB3;
+  --color-accent-500: #00DDB3;
+  --color-accent-600: #00C9A3;
+  --color-accent-700: #00A888;
+  --color-accent-100: #E6FBF6;
+  --color-accent-50: #F2FDFB;
+
+  /* Solid semantic status colors (zero gradients, zero neon/purple) */
+  --color-status-lime-background: #ECFDF0;
+  --color-status-lime-text: #047A12;
+  --color-status-rose-background: #FFF1EE;
+  --color-status-rose-text: #C93518;
+  --color-status-yellow-background: #FFF9E6;
+  --color-status-yellow-text: #0A0A0A;
+  --color-status-blue-background: #EFF6FF;
+  --color-status-blue-text: #1D5FD1;
+  --color-status-orange-background: #FFF3E6;
+  --color-status-orange-text: #C25E00;
+
+  /* Solid button tokens (override BoardUI gradients with flat solid fills) */
+  --gradient-button-primary-default: none;
+  --gradient-button-primary-hover: none;
+  --gradient-button-primary-active: none;
+  --gradient-button-primary-disabled: none;
+  --gradient-button-danger-default: none;
+  --gradient-button-danger-hover: none;
+  --gradient-button-danger-active: none;
+  --gradient-button-danger-disabled: none;
+}
+
+/* Override BoardUI's grayscale/antialiased smoothing so Inter stays crisp & legible */
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background-full);
+  color: var(--color-text-body);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  font-weight: 400;
+}

@@ -27,18 +27,21 @@ services:
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/info"]
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 5s
       timeout: 5s
       retries: 5
-    # Volume mount of development-only credentials since compose watch doesn't sync ignored files and doesn't do initial sync when the service starts
     volumes:
       - ./privatecredentials:/privatecredentials
+      - ./data:/app/data
     develop:
       watch:
         - path: src/agents/
           action: sync+restart
           target: /app/agents/
+        - path: src/ats/
+          action: sync+restart
+          target: /app/ats/
         - path: src/schema/
           action: sync+restart
           target: /app/schema/
@@ -51,32 +54,26 @@ services:
         - path: src/memory/
           action: sync+restart
           target: /app/memory/
-  streamlit_app:
+        - path: src/rag/
+          action: sync+restart
+          target: /app/rag/
+        - path: src/security/
+          action: sync+restart
+          target: /app/security/
+        - path: src/storage/
+          action: sync+restart
+          target: /app/storage/
+
+  frontend:
     build:
       context: .
-      dockerfile: docker/Dockerfile.app
+      dockerfile: docker/Dockerfile.frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
     ports:
-      - "8501:8501"
+      - "3000:80"
     depends_on:
       - agent_service
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8501/healthz"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-    environment:
-      - AGENT_URL=http://agent_service:8080
-    develop:
-      watch:
-        - path: src/client/
-          action: sync+restart
-          target: /app/client/
-        - path: src/schema/
-          action: sync+restart
-          target: /app/schema/
-        - path: src/streamlit_app.py
-          action: sync+restart
-          target: /app/streamlit_app.py
 
 volumes:
   postgres_data:
