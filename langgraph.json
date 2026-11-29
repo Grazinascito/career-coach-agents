@@ -2,7 +2,7 @@
     "python_version": "3.12",
     "dependencies": ["./src"],
     "graphs": {
-        "research_assistant": "./src/agents/research_assistant.py:research_assistant"
+        "career_coach": "./src/agents/career_coach/graph.py:career_coach"
     },
     "env": "./.env"
 }
