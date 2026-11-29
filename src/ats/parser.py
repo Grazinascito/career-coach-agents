@@ -70,9 +70,7 @@ def analyze_resume_structure(
     has_skills = bool(
         re.search(r"\b(skills|habilidades|tecnologias|technologies)\b", text, re.IGNORECASE)
     )
-    has_education = bool(
-        re.search(r"\b(education|forma[cç][aã]o|academic)\b", text, re.IGNORECASE)
-    )
+    has_education = bool(re.search(r"\b(education|forma[cç][aã]o|academic)\b", text, re.IGNORECASE))
     has_metrics = bool(re.search(r"\d+%|\d+[kKmM]\b|\d+\s*req/min|\d+\s*ms\b", text))
     sections_found = sum([has_summary, has_experience, has_skills, has_education])
 

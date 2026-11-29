@@ -247,7 +247,12 @@ class CareerDB:
                 )
                 await conn.execute(
                     "INSERT OR IGNORE INTO learned_rules (rule_id, user_id, rule_json, created_at) VALUES (?, ?, ?, ?)",
-                    (seed_rule.id, profile.user_id, seed_rule.model_dump_json(by_alias=True), _now_iso()),
+                    (
+                        seed_rule.id,
+                        profile.user_id,
+                        seed_rule.model_dump_json(by_alias=True),
+                        _now_iso(),
+                    ),
                 )
 
                 initial_stages = [
@@ -504,7 +509,9 @@ class CareerDB:
                 "SELECT rule_json FROM learned_rules WHERE user_id = ? ORDER BY created_at DESC",
                 (user_id,),
             )
-            return [LearnedRule.model_validate_json(r["rule_json"]) for r in await cursor.fetchall()]
+            return [
+                LearnedRule.model_validate_json(r["rule_json"]) for r in await cursor.fetchall()
+            ]
 
     async def delete_learned_rule(self, user_id: str, rule_id: str) -> bool:
         await self.setup()
@@ -713,7 +720,7 @@ class CareerDB:
                 )
                 await conn.commit()
             notice = (
-                f'After 3 skipped {attr_value.lower()} roles, we added '
+                f"After 3 skipped {attr_value.lower()} roles, we added "
                 f'"{promoted_rule.label}" to Preferences & Memory.'
             )
         else:

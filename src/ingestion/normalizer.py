@@ -76,9 +76,13 @@ def _infer_work_models(title: str, location: str, body: str) -> tuple[WorkModel,
 
     body_lower = body.lower()
     actual: WorkModel = advertised
-    if re.search(r"\b\d+\s*days?\s*(?:per\s*week\s*)?(?:in|on)\s*(?:office|site)\b|\bhybrid\b", body_lower):
+    if re.search(
+        r"\b\d+\s*days?\s*(?:per\s*week\s*)?(?:in|on)\s*(?:office|site)\b|\bhybrid\b", body_lower
+    ):
         actual = "Hybrid"
-    elif re.search(r"\bmandatory\s+on-?site\b|\b100%\s+on-?site\b|\bin-office\s+only\b", body_lower):
+    elif re.search(
+        r"\bmandatory\s+on-?site\b|\b100%\s+on-?site\b|\bin-office\s+only\b", body_lower
+    ):
         actual = "On-site"
     elif advertised == "Remote" and "remote" not in header and "on-site" in body_lower:
         actual = "On-site"

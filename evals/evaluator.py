@@ -58,7 +58,9 @@ def resolve_judge_model(model_name: str | None = None) -> tuple[Any, str]:
         raise ValueError(f"Unsupported evaluation model: {requested}")
 
     if settings.ANTHROPIC_API_KEY and not settings.USE_FAKE_MODEL:
-        return get_deterministic_model(AnthropicModelName.SONNET_5), AnthropicModelName.SONNET_5.value
+        return get_deterministic_model(
+            AnthropicModelName.SONNET_5
+        ), AnthropicModelName.SONNET_5.value
 
     if settings.DEFAULT_MODEL is None:
         raise ValueError("No evaluation model available. Configure OLLAMA_MODEL or an API key.")
@@ -90,8 +92,10 @@ class Evaluator:
     ) -> None:
         if judge_model is not None:
             self.judge_model = judge_model
-            self.model_name = model_name or getattr(judge_model, "model", None) or getattr(
-                judge_model, "model_name", "custom-judge"
+            self.model_name = (
+                model_name
+                or getattr(judge_model, "model", None)
+                or getattr(judge_model, "model_name", "custom-judge")
             )
         else:
             self.judge_model, self.model_name = resolve_judge_model(model_name)

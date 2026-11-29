@@ -60,9 +60,7 @@ def _latest_human_text(state: CareerCoachState) -> str:
     return ""
 
 
-async def sanitize_input_node(
-    state: CareerCoachState, config: RunnableConfig
-) -> dict[str, Any]:
+async def sanitize_input_node(state: CareerCoachState, config: RunnableConfig) -> dict[str, Any]:
     """Hydrate request metadata from RunnableConfig and apply PII + injection checks."""
     configurable = config.get("configurable", {})
     raw_text = _latest_human_text(state)
@@ -162,5 +160,7 @@ async def router_node(state: CareerCoachState, config: RunnableConfig) -> dict[s
         "route": agent_id,
         "routing_note": note,
         "is_interview_answer": False,
-        "interview_mode": "Behavioral" if is_behavioral else state.get("interview_mode", "Technical"),
+        "interview_mode": "Behavioral"
+        if is_behavioral
+        else state.get("interview_mode", "Technical"),
     }

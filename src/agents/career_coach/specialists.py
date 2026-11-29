@@ -184,7 +184,10 @@ async def gaps_guide_node(state: CareerCoachState, config: RunnableConfig) -> di
     context_text = "\n".join(
         [
             f"Gap: {t.gap} -> "
-            + (", ".join(f"{r.title} ({r.url})" for r in t.resources) or (t.uncataloged_notice or ""))
+            + (
+                ", ".join(f"{r.title} ({r.url})" for r in t.resources)
+                or (t.uncataloged_notice or "")
+            )
             for t in tracks
         ]
     )
@@ -302,9 +305,7 @@ async def interview_coach_node(state: CareerCoachState, config: RunnableConfig) 
         if model is not None:
             try:
                 structured = model.with_structured_output(_InterviewEvalLLM)
-                rubric_desc = "\n".join(
-                    f"- {c.name}: {c.description}" for c in question.criteria
-                )
+                rubric_desc = "\n".join(f"- {c.name}: {c.description}" for c in question.criteria)
                 proj_desc = "\n".join(
                     f"- {p.name} ({p.role}): {p.verified_metrics}" for p in profile.projects
                 )
@@ -518,9 +519,7 @@ async def cover_letter_node(state: CareerCoachState, config: RunnableConfig) -> 
         content=text,
         additional_kwargs={
             "agent_id": "cover-letter",
-            "routing_note": state.get(
-                "routing_note", "Cover Letter Writer took over this request"
-            ),
+            "routing_note": state.get("routing_note", "Cover Letter Writer took over this request"),
             "payload": payload_dict,
         },
     )

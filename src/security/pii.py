@@ -39,7 +39,9 @@ def mask_pii(text: str) -> PiiMaskResult:
             kind: Literal["CPF", "EMAIL", "PHONE", "ADDRESS"] = pii_type,
             token: str = replacement,
         ) -> str:
-            findings.append(PiiFinding(type=kind, original=match.group(0).strip(), replacement=token))
+            findings.append(
+                PiiFinding(type=kind, original=match.group(0).strip(), replacement=token)
+            )
             return token
 
         masked = regex.sub(_replace, masked)

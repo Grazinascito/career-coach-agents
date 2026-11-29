@@ -252,9 +252,7 @@ class CareerVectorStore:
         for idx, gap in enumerate(unique_gaps):
             matched_resources: list[StudyResource] = []
             if total_courses > 0:
-                docs = self.courses_store.similarity_search(
-                    gap, k=min(total_courses, max(k, 4))
-                )
+                docs = self.courses_store.similarity_search(gap, k=min(total_courses, max(k, 4)))
                 gap_lower = gap.lower()
                 for doc in docs:
                     res = StudyResource.model_validate_json(doc.metadata["resource_json"])

@@ -34,9 +34,7 @@ class BaseIngestor(ABC):
 
 
 class GreenhouseCollector(BaseIngestor):
-    def __init__(
-        self, company: str, board_token: str, company_type: str | None = None
-    ) -> None:
+    def __init__(self, company: str, board_token: str, company_type: str | None = None) -> None:
         self.company = company
         self.board_token = board_token
         self.company_type = company_type
@@ -144,7 +142,5 @@ async def collect_all_sources(sources_path: Path | None = None) -> list[JobListi
                 batch = await collector.fetch(client)
                 collected.extend(batch)
             except Exception as exc:
-                logger.warning(
-                    "Collector %s failed cleanly: %s", collector.__class__.__name__, exc
-                )
+                logger.warning("Collector %s failed cleanly: %s", collector.__class__.__name__, exc)
     return collected

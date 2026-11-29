@@ -108,7 +108,11 @@ async def _refine_suggestions_with_llm(
     baseline: list[AtsSuggestion],
 ) -> list[AtsSuggestion]:
     """Optionally polish grounded suggestions via configured LLM, enforcing evidence checks."""
-    if not baseline or settings.USE_FAKE_MODEL or settings.DEFAULT_MODEL in (None, FakeModelName.FAKE):
+    if (
+        not baseline
+        or settings.USE_FAKE_MODEL
+        or settings.DEFAULT_MODEL in (None, FakeModelName.FAKE)
+    ):
         return baseline
 
     try:
@@ -177,7 +181,9 @@ async def run_ats_diagnosis(
             dict.fromkeys([*target_job.mandatory_keywords, *target_job.missing_gaps])
         )
     else:
-        required_terms = list(dict.fromkeys(extract_keywords_from_text(injection_scan.sanitized_text)))
+        required_terms = list(
+            dict.fromkeys(extract_keywords_from_text(injection_scan.sanitized_text))
+        )
     if not required_terms:
         required_terms = ["Python", "FastAPI", "RAG"]
 

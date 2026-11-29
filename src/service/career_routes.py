@@ -106,9 +106,7 @@ async def get_workspace(user_id: str) -> WorkspaceStateResponse:
 
 
 @career_router.put("/profile/{user_id}/constraints", response_model=WorkspaceStateResponse)
-async def update_constraints(
-    user_id: str, constraints: HardConstraints
-) -> WorkspaceStateResponse:
+async def update_constraints(user_id: str, constraints: HardConstraints) -> WorkspaceStateResponse:
     db = get_career_db()
     await db.update_constraints(user_id, constraints)
     return await _build_workspace_state(user_id)
@@ -139,15 +137,11 @@ async def add_external_job(
         if injection_detected
         else f'Added "{job.title}" ({job.company}) to {stage_label}.'
     )
-    return ExternalJobCreateResponse(
-        job=job, injection_detected=injection_detected, notice=notice
-    )
+    return ExternalJobCreateResponse(job=job, injection_detected=injection_detected, notice=notice)
 
 
 @career_router.patch("/jobs/{user_id}/{job_id}/stage")
-async def update_job_stage(
-    user_id: str, job_id: str, body: StageUpdateRequest
-) -> dict[str, str]:
+async def update_job_stage(user_id: str, job_id: str, body: StageUpdateRequest) -> dict[str, str]:
     db = get_career_db()
     job = await db.get_job(job_id)
     if job is None:
@@ -166,9 +160,7 @@ async def update_job_stage(
 
 
 @career_router.post("/jobs/{user_id}/{job_id}/reject", response_model=RejectJobResponse)
-async def reject_job(
-    user_id: str, job_id: str, body: RejectJobRequest
-) -> RejectJobResponse:
+async def reject_job(user_id: str, job_id: str, body: RejectJobRequest) -> RejectJobResponse:
     db = get_career_db()
     job = await db.get_job(job_id)
     if job is None:

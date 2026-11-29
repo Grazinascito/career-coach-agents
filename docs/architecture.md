@@ -5,6 +5,7 @@
 Career Coach Agents is a multi-agent AI career coaching and job-matching platform built with Python, FastAPI, LangGraph, Chroma, SQLite/PostgreSQL, and a React 19 + TypeScript frontend.
 
 It implements all 9 user stories defined in [jtbd_and_user_stories_career_coach_en.md](./jtbd_and_user_stories_career_coach_en.md):
+
 - Hard-constraint job ranking and verifiable requirement counts (`X of Y requirements`, zero arbitrary percentages)
 - Human-in-the-Loop (`👍` / `👎`) operational memory isolated per `user_id`, including a 3-skip recurrence rule for weak signals
 - Deterministic + LLM-assisted ATS resume diagnostics (PDF/DOCX/TXT) with anti-fabrication guardrails
@@ -104,18 +105,22 @@ All Career Coach contracts live in [src/schema/career.py](../src/schema/career.p
 ## Architectural Decision Records (ADRs)
 
 ### ADR-001: Chroma Vector Store + Metadata Filtering in V1 vs. Neo4j Graph DB in V2
+
 - **Decision:** Use Chroma with 3 isolated collections (`jobs`, `courses`, `rubrics`) and deterministic metadata filtering in V1, deferring Neo4j/FalkorDB to V2.
 - **Rationale:** At V1 scale (tens to low thousands of jobs and curated resources), Chroma metadata filters (`work_model`, `seniority`, `prompt_injection_flagged=False`) paired with vector similarity deliver fast, zero-ops hybrid retrieval. A graph database becomes justified in V2 when modeling multi-hop skill prerequisite paths across large academic or enterprise catalogs.
 
 ### ADR-002: Public ATS JSON Endpoints + Frozen Snapshot vs. HTML Scraping
+
 - **Decision:** Collect jobs from public JSON endpoints (Greenhouse, Lever, Ashby, Remotive) through `BaseIngestor` (`src/ingestion/collectors.py`) and freeze a deterministic copy in `data/snapshots/jobs_snapshot.json`.
 - **Rationale:** Scraping HTML job boards breaks on DOM changes and triggers anti-bot blocks. Public ATS JSON APIs are free, structured, and reliable, while the frozen snapshot ensures offline unit tests and LLM-as-a-Judge evals run against an unchanging baseline.
 
 ### ADR-003: Provider-Agnostic LLM Layer with Zero-Cost Local Defaults
+
 - **Decision:** Route all LLM creation through `src/core/llm.py` (`get_model`, `get_deterministic_model`) and `evals/evaluator.py` (`resolve_judge_model`), defaulting local development to Ollama (`qwen2.5:7b`) and local Chroma embeddings, while preserving drop-in support for Anthropic Claude, Groq, OpenRouter, OpenAI, Google, and AWS Bedrock.
 - **Rationale:** Enables zero-cost local development and repeatable CI testing (`USE_FAKE_MODEL=true` and `EMBEDDING_PROVIDER=fake`) while allowing production teams to switch to Claude (`ANTHROPIC_API_KEY`) or Bedrock via environment variables alone.
 
 ### ADR-004: Deterministic Security Boundaries Before Persistence and Telemetry
+
 - **Decision:** Run `mask_pii()` (`src/security/pii.py`) and `scan_prompt_injection()` (`src/security/injection.py`) deterministically in Python before storing ATS diagnoses, telemetry metadata, or passing external job text to any model.
 - **Rationale:** Regex-based PII redaction (CPF, email, phone, street address) and structural untrusted-data wrapping (`<target_job policy="...">`) enforce privacy and injection isolation regardless of which LLM provider is active.
 
@@ -124,6 +129,7 @@ All Career Coach contracts live in [src/schema/career.py](../src/schema/career.p
 ## AWS Production Deployment Blueprint
 
 When moving from local Docker Compose to AWS:
+
 1. **Compute:** Package `docker/Dockerfile.service` on **Amazon ECS (Fargate)** behind an Application Load Balancer; serve `docker/Dockerfile.frontend` static Vite assets from **Amazon S3 + CloudFront** (or ECS).
 2. **State & Memory:** Point `DATABASE_TYPE=postgres` to **Amazon RDS for PostgreSQL** (storing both LangGraph checkpoints/stores and application state).
 3. **Models:** Set `USE_AWS_BEDROCK=true` to run Claude models inside AWS IAM boundaries via `langchain-aws`, or store `ANTHROPIC_API_KEY` and `AUTH_SECRET` in **AWS Secrets Manager**.

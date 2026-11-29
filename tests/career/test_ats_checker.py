@@ -89,8 +89,6 @@ async def test_ats_checker_blocks_fabrication_and_masks_pii() -> None:
     assert report.matched_terms == ["Python", "FastAPI"]
     assert report.missing_gaps == ["Kubernetes", "LangGraph"]
     assert {b.requirement for b in report.blocked_fabrications} == {"Kubernetes", "LangGraph"}
-    assert all(
-        s.target_requirement in {"Python", "FastAPI"} for s in report.honest_suggestions
-    )
+    assert all(s.target_requirement in {"Python", "FastAPI"} for s in report.honest_suggestions)
     assert "123.456.789-00" not in report.pii_masking.masked_text
     assert "camila@example.com" not in report.pii_masking.masked_text

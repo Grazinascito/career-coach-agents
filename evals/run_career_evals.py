@@ -98,7 +98,9 @@ async def run_career_evals(dataset_path: Path, model_name: str | None = None) ->
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Career Coach end-to-end LLM-as-a-Judge evals.")
+    parser = argparse.ArgumentParser(
+        description="Run Career Coach end-to-end LLM-as-a-Judge evals."
+    )
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--model", type=str, default=None)
     args = parser.parse_args()
