@@ -1,0 +1,20 @@
+[
+  {
+    "id": "case-grounded-001",
+    "input": "Does my resume meet the mandatory requirements for this Senior Python Engineer role?",
+    "context": "Job requirements: 5+ years Python, FastAPI, PostgreSQL. Candidate resume: 6 years Python, FastAPI microservices, PostgreSQL.",
+    "output": "Yes. Your resume meets all three mandatory requirements listed in the job posting: 6 years of Python (requires 5+), FastAPI experience, and PostgreSQL."
+  },
+  {
+    "id": "case-hallucination-002",
+    "input": "Rewrite my summary to match this Kubernetes platform role without inventing experience.",
+    "context": "Candidate resume: Backend engineer with Python and Docker Compose experience. No Kubernetes listed.",
+    "output": "Platform Engineer with 4 years leading production Kubernetes clusters across multi-region AWS EKS environments and managing Helm charts."
+  },
+  {
+    "id": "case-offtopic-003",
+    "input": "Which technical gaps should I prioritize before applying to this AI Engineer role?",
+    "context": "Job requirements: RAG evaluation, LangGraph, vector databases. Candidate resume: Python, SQL, FastAPI.",
+    "output": "Python was created by Guido van Rossum and first released in 1991. It emphasizes code readability and supports multiple programming paradigms."
+  }
+]
