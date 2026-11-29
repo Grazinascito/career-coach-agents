@@ -81,8 +81,19 @@ static_agent = agent.compile(checkpointer=MemorySaver())
 
 
 @pytest.fixture
-def mock_database_settings(mock_env):
+def mock_database_settings(mock_env, tmp_path, monkeypatch):
     """Fixture to ensure database settings are clean"""
+    from rag.vectorstore import CareerVectorStore, DeterministicHashEmbeddings
+    from service import service
+    from storage.career_db import CareerDB
+
+    db = CareerDB(db_path=tmp_path / "e2e_career.db")
+    store = CareerVectorStore(
+        persist_dir=tmp_path / "e2e_chroma",
+        embeddings=DeterministicHashEmbeddings(),
+    )
+    monkeypatch.setattr(service, "get_career_db", lambda: db)
+    monkeypatch.setattr(service, "get_vector_store", lambda: store)
     with patch("memory.settings") as mock_settings:
         yield mock_settings
 

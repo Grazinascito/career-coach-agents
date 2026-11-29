@@ -8,9 +8,19 @@ from schema import AgentInfo
 
 
 @pytest.mark.asyncio
-async def test_lifespan(monkeypatch, caplog) -> None:
+async def test_lifespan(monkeypatch, caplog, tmp_path) -> None:
     """Test that the lifespan sets up the database and store, loads the agents, and logs errors."""
+    from rag.vectorstore import CareerVectorStore, DeterministicHashEmbeddings
     from service import service
+    from storage.career_db import CareerDB
+
+    fake_db = CareerDB(db_path=tmp_path / "lifespan_career.db")
+    fake_store_vec = CareerVectorStore(
+        persist_dir=tmp_path / "lifespan_chroma",
+        embeddings=DeterministicHashEmbeddings(),
+    )
+    monkeypatch.setattr(service, "get_career_db", lambda: fake_db)
+    monkeypatch.setattr(service, "get_vector_store", lambda: fake_store_vec)
 
     fake_saver_setup = False
     fake_store_setup = False
