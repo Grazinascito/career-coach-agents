@@ -140,6 +140,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.local
+.env.*.local
 .python-version
 .venv
 env/
@@ -190,9 +192,11 @@ evals/reports/*.json
 privatecredentials/*
 !privatecredentials/.gitkeep
 
-# Node (scripts/agui-client)
+# Node & frontend build artifacts
 node_modules/
 package-lock.json
+frontend/dist/
+.aistudio/
 
 # Live-app smoke test failure screenshot (scripts/smoke_live_app.py)
 smoke_live_app_failure.png

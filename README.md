@@ -85,5 +85,31 @@ uv run pytest -v
 cd frontend && bun run lint && bun run build
 
 # End-to-end LLM-as-a-Judge evaluation over the Career Coach dataset
-uv run python -m evals.run_career_evals --dataset evals/datasets/career_coach_dataset.json
+uv run python -m evals.run_career_evals --dataset evals/datasets/career-coach-dataset.json
 ```
+
+---
+
+## Project Status: Implemented vs. What Remains
+
+### Implemented (V1 — Verified Offline)
+- **Multi-agent LangGraph (`src/agents/career_coach/`):** `sanitize_input -> router -> [job-hunter | gaps-guide | interview-coach | cover-letter] -> revisor` graph wired as `DEFAULT_AGENT`.
+- **Multi-source RAG & Ingestion (`src/ingestion/`, `src/rag/`):** Async collectors for Greenhouse, Lever, Ashby, and Remotive JSON APIs, work-model contradiction detection, frozen snapshot (`data/snapshots/jobs_snapshot.json`), and 3 isolated Chroma collections (`jobs`, `courses`, `rubrics`).
+- **ATS Resume Checker (`src/ats/`):** Real `.pdf`, `.docx`, and `.txt` text extraction, structure health checks, and anti-fabrication guardrails blocking skills missing from the original resume.
+- **Operational Memory & Security (`src/storage/`, `src/security/`):** Persistent async SQLite (`CareerDB`) isolated per `user_id` with 3-skip weak signal promotion, deterministic PII redaction (`CPF`, `EMAIL`, `PHONE`, `ADDRESS`), and prompt-injection quarantine.
+- **FastAPI REST API & Telemetry (`src/service/career_routes.py`, `src/core/telemetry.py`):** Typed camelCase endpoints (`/career/*`), CORS middleware, Langfuse tracing, and token/latency/USD cost tracking.
+- **React 19 + TypeScript UI (`frontend/`) & Docker (`compose.yaml`):** Kanban board, slide-over job drawer, ATS checker, specialist coach chat, and Preferences & Memory drawer wired to FastAPI via `frontend/src/api/careerApi.ts`.
+- **Automated Tests & Domain Evals (`tests/career/`, `evals/`):** 150 passing pytest tests (`USE_FAKE_MODEL=true`, `EMBEDDING_PROVIDER=fake`), 9 LLM-as-a-Judge rubrics, and a 15-case Career Coach evaluation dataset.
+
+### Remaining Live Verification (V1 Polish)
+- End-to-end local run against live **Ollama (`qwen2.5:7b`)** (or `ANTHROPIC_API_KEY`) and local Chroma ONNX embeddings to validate JSON structured output reliability under real model inference.
+- Live ingestion sync (`uv run python scripts/ingest_data.py --live`) against public Greenhouse, Lever, Ashby, and Remotive boards.
+- Live LLM-as-a-Judge benchmark run (`evals/run_career_evals.py`) generating scored reports under `evals/reports/`.
+- Browser walkthrough verifying all UI flows against FastAPI and surfacing an explicit offline banner when the backend is unavailable.
+- Full-stack container smoke test via `docker compose up --build`.
+
+### Planned Roadmap (V2)
+- Multi-step tool-calling loops inside specialist agents and an LLM-driven self-correction pass in `revisor_node`.
+- Voice mock interview mode (`STT -> LLM -> TTS` pipeline or native speech-to-speech APIs).
+- Knowledge Graph (Neo4j or FalkorDB) for multi-hop skill prerequisites and learning tracks.
+- Multi-user authentication (OAuth2) and AWS production deployment (ECS Fargate, RDS PostgreSQL, Amazon Bedrock, Secrets Manager).

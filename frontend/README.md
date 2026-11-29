@@ -1,20 +1,22 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Career Coach Frontend
 
-# Run and deploy your AI Studio app
+React 19 + TypeScript + Vite + Tailwind CSS v4 workspace wired to the FastAPI backend (`src/service/career_routes.py`).
 
-This contains everything you need to run your app locally.
+## Prerequisites
+- Node.js 22+ or [bun](https://bun.sh/)
+- FastAPI backend running on `http://localhost:8080` (`uv run python src/run_service.py` from repo root)
 
-View your app in AI Studio: https://ai.studio/apps/50db844f-5b11-46a3-8aae-cf1d0bae1854
+## Environment Variables
+Create `frontend/.env.local` if the API runs on a non-default URL or uses Bearer auth:
+```env
+VITE_API_URL=http://localhost:8080
+# VITE_AUTH_TOKEN=your-auth-secret
+```
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Commands
+```bash
+bun install      # or npm install
+bun run dev      # starts Vite dev server on http://localhost:3000
+bun run lint     # runs TypeScript check (tsc --noEmit)
+bun run build    # outputs production bundle to frontend/dist/
+```
