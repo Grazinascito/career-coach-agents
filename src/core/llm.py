@@ -64,6 +64,40 @@ type ModelT = (
 
 
 @cache
+def get_deterministic_model(model_name: AllModelEnum, /) -> ModelT:
+    """Return a temperature-0 model instance when the provider supports it."""
+    api_model_name = _MODEL_TABLE.get(model_name)
+    if not api_model_name:
+        raise ValueError(f"Unsupported model: {model_name}")
+
+    if model_name in OpenAIModelName:
+        return ChatOpenAI(model=api_model_name, temperature=0.0, streaming=False)
+    if model_name in OllamaModelName:
+        if not settings.OLLAMA_MODEL:
+            raise ValueError("Ollama model must be configured")
+        if settings.OLLAMA_BASE_URL:
+            return ChatOllama(
+                model=settings.OLLAMA_MODEL, temperature=0.0, base_url=settings.OLLAMA_BASE_URL
+            )
+        return ChatOllama(model=settings.OLLAMA_MODEL, temperature=0.0)
+    if model_name in GroqModelName:
+        return ChatGroq(model=api_model_name, temperature=0.0)  # type: ignore[call-arg]
+    if model_name in GoogleModelName:
+        return ChatGoogleGenerativeAI(model=api_model_name, temperature=0.0, streaming=False)
+    if model_name in OpenRouterModelName:
+        if not settings.OPENROUTER_API_KEY:
+            raise ValueError("OpenRouter API key must be configured")
+        return ChatOpenAI(
+            model=api_model_name,
+            temperature=0.0,
+            streaming=False,
+            base_url="https://openrouter.ai/api/v1/",
+            api_key=settings.OPENROUTER_API_KEY,
+        )
+    return get_model(model_name)
+
+
+@cache
 def get_model(model_name: AllModelEnum, /) -> ModelT:
     # NOTE: models with streaming=True will send tokens as they are generated
     # if the /stream endpoint is called with stream_tokens=True (the default)

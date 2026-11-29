@@ -1,6 +1,6 @@
 from enum import StrEnum
 from json import loads
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from dotenv import find_dotenv
 from pydantic import (
@@ -95,6 +95,16 @@ class Settings(BaseSettings):
     # If DEFAULT_MODEL is None, it will be set in model_post_init
     DEFAULT_MODEL: AllModelEnum | None = None  # type: ignore[assignment]
     AVAILABLE_MODELS: set[AllModelEnum] = set()  # type: ignore[assignment]
+
+    # Career Coach domain configuration
+    CAREER_DB_PATH: str = "data/career_coach.db"
+    CHROMA_PERSIST_DIR: str = "data/chroma_db"
+    EMBEDDING_PROVIDER: Literal["local", "openai", "fake"] = "local"
+    ROUTER_MODEL: AllModelEnum | None = None  # type: ignore[assignment]
+    SPECIALIST_MODEL: AllModelEnum | None = None  # type: ignore[assignment]
+    CORS_ORIGINS: list[str] = Field(
+        default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"]
+    )
 
     # Set openai compatible api, mainly used for proof of concept
     COMPATIBLE_MODEL: str | None = None

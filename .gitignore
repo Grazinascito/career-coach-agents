@@ -180,8 +180,11 @@ cython_debug/
 
 # Chroma db
 *.db
+*.db-*
 *.sqlite3
 *.bin
+data/chroma_db/
+evals/reports/*.json
 
 # Private Credentials, ignore everything in the folder but the .gitkeep file
 privatecredentials/*
