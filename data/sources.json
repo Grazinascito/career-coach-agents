@@ -1,0 +1,17 @@
+{
+  "greenhouse": [
+    {"company": "GitLab", "board_token": "gitlab", "company_type": "Developer Tools"},
+    {"company": "Anthropic", "board_token": "anthropic", "company_type": "AI Infrastructure"}
+  ],
+  "lever": [
+    {"company": "Mistral", "slug": "mistral", "company_type": "AI Infrastructure"}
+  ],
+  "ashby": [
+    {"company": "Linear", "board_name": "linear", "company_type": "Developer Tools"},
+    {"company": "LangChain", "board_name": "langchain", "company_type": "AI Infrastructure"}
+  ],
+  "remotive": {
+    "category": "software-dev",
+    "limit": 20
+  }
+}

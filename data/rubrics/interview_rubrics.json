@@ -1,0 +1,107 @@
+[
+  {
+    "id": "iq_tech_rag_eval",
+    "roleTrack": "Applied AI Engineer",
+    "mode": "Technical",
+    "question": "How would you prevent a document search assistant from inventing citations or letting a malicious job description manipulate its ranking?",
+    "rubricLabel": "Applied AI Technical Rubric · 4 criteria",
+    "criteria": [
+      {
+        "id": "crit_retrieval_grounding",
+        "name": "Strict Source Grounding",
+        "description": "Restricts answers to retrieved source excerpts and states clearly when evidence is missing.",
+        "keywords": ["retriev", "excerpt", "citation", "ground", "catalog", "source", "fallback", "rag"]
+      },
+      {
+        "id": "crit_eval_snapshot",
+        "name": "Repeatable Quality Evaluations",
+        "description": "Uses frozen test snapshots and automated faithfulness checks before shipping changes.",
+        "keywords": ["eval", "snapshot", "test", "metric", "faithfulness", "precision", "judge", "regression"]
+      },
+      {
+        "id": "crit_injection_isolation",
+        "name": "Untrusted Text Isolation",
+        "description": "Treats external job descriptions strictly as untrusted data and strips hidden commands before scoring.",
+        "keywords": ["injection", "untrusted", "isolate", "sanitize", "security", "override", "strip", "quarantine"]
+      },
+      {
+        "id": "crit_real_metric",
+        "name": "Concrete Evidence from Your Work",
+        "description": "Connects architecture choices to a real project you shipped with measurable outcomes.",
+        "keywords": ["veloce", "triage", "38%", "pgvector", "14,000", "novapay", "1.2m", "fastapi"]
+      }
+    ],
+    "relatedProjectIds": ["proj_rag_triage", "proj_event_ingest"],
+    "starterHint": "Mention your Veloce Customer Triage Pipeline (38% faster triage across 14,000 tickets), untrusted text isolation, and repeatable test snapshots."
+  },
+  {
+    "id": "iq_behav_transition",
+    "roleTrack": "Applied AI Engineer",
+    "mode": "Behavioral",
+    "question": "Tell me about a time you shipped a high-reliability feature while picking up a new technical area. How did you verify quality?",
+    "rubricLabel": "Behavioral Ownership Rubric · 4 criteria",
+    "criteria": [
+      {
+        "id": "crit_star_context",
+        "name": "Clear Context & Stakes",
+        "description": "Explains the real user problem, scale, and why reliability mattered.",
+        "keywords": ["ticket", "support", "commerce", "monthly", "forecast", "webhook", "problem", "goal"]
+      },
+      {
+        "id": "crit_concrete_action",
+        "name": "Specific Technical Ownership",
+        "description": "Details architecture or testing decisions you personally implemented.",
+        "keywords": ["built", "designed", "implemented", "pytest", "fastapi", "pgvector", "docker", "ci"]
+      },
+      {
+        "id": "crit_quantified_result",
+        "name": "Verified Outcome",
+        "description": "Shares honest, measurable impact without exaggerating scope.",
+        "keywords": ["38%", "420", "99.94%", "1.2m", "85ms", "14,000", "zero", "3 schema"]
+      },
+      {
+        "id": "crit_honest_reflection",
+        "name": "Trade-offs & Lessons",
+        "description": "Reflects candidly on edge cases or what you would improve next.",
+        "keywords": ["trade-off", "learned", "next", "eval", "gap", "improve", "limit", "edge"]
+      }
+    ],
+    "relatedProjectIds": ["proj_rag_triage", "proj_demand_api"],
+    "starterHint": "Walk through your Veloce Customer Triage Pipeline or Demand Forecasting API using Context, Action, Result, and Trade-offs."
+  },
+  {
+    "id": "iq_tech_backend_scale",
+    "roleTrack": "Backend Python Engineer",
+    "mode": "Technical",
+    "question": "How do you design an async Python ingestion API to handle traffic spikes while preventing personal data from leaking into analytics logs?",
+    "rubricLabel": "Backend Python Architecture Rubric · 4 criteria",
+    "criteria": [
+      {
+        "id": "crit_async_contracts",
+        "name": "Typed Contracts & Async I/O",
+        "description": "Uses Pydantic schemas, async handlers, and backpressure or queue decoupling.",
+        "keywords": ["fastapi", "pydantic", "async", "schema", "queue", "redis", "timeout", "retry"]
+      },
+      {
+        "id": "crit_pii_boundary",
+        "name": "Deterministic Privacy Boundary",
+        "description": "Applies deterministic PII redaction middleware before writing logs or analytics stores.",
+        "keywords": ["pii", "redact", "mask", "middleware", "cpf", "email", "privacy", "sanitize"]
+      },
+      {
+        "id": "crit_observability",
+        "name": "Latency & Cost Telemetry",
+        "description": "Tracks p95 latency, error rates, and structured tracing without exposing sensitive payloads.",
+        "keywords": ["latency", "p95", "opentelemetry", "trace", "metric", "health", "log"]
+      },
+      {
+        "id": "crit_prod_proof",
+        "name": "Production Evidence",
+        "description": "Grounds design decisions in real throughput and reliability metrics.",
+        "keywords": ["novapay", "1.2m", "85ms", "420", "99.94%", "pytest", "docker", "ecs"]
+      }
+    ],
+    "relatedProjectIds": ["proj_event_ingest", "proj_demand_api"],
+    "starterHint": "Draw directly from your NovaPay Event Ingestion Service (1.2M daily events, p95 < 85ms) and Veloce Demand Forecasting API."
+  }
+]
