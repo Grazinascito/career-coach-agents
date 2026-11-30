@@ -140,6 +140,8 @@ celerybeat.pid
 
 # Environments
 .env
+.env.local
+.env.*.local
 .python-version
 .venv
 env/
@@ -180,16 +182,21 @@ cython_debug/
 
 # Chroma db
 *.db
+*.db-*
 *.sqlite3
 *.bin
+data/chroma_db/
+evals/reports/*.json
 
 # Private Credentials, ignore everything in the folder but the .gitkeep file
 privatecredentials/*
 !privatecredentials/.gitkeep
 
-# Node (scripts/agui-client)
+# Node & frontend build artifacts
 node_modules/
 package-lock.json
+frontend/dist/
+.aistudio/
 
 # Live-app smoke test failure screenshot (scripts/smoke_live_app.py)
 smoke_live_app_failure.png

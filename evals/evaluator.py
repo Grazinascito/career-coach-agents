@@ -35,32 +35,41 @@ if _SRC_DIR not in sys.path:
 
 
 def resolve_judge_model(model_name: str | None = None) -> tuple[Any, str]:
-    """Resolve the LangChain judge model using agent-service-toolkit settings.
+    """Resolve the LangChain judge model using career-coach-agents settings.
 
     Preference order:
     1. Explicit `model_name` argument or `EVALUATION_LLM` environment variable.
-    2. Claude Sonnet (`AnthropicModelName.SONNET_5`) when `ANTHROPIC_API_KEY` is configured.
-    3. `settings.DEFAULT_MODEL` from `agent-service-toolkit`.
+    2. `AnthropicModelName.SONNET_5` when `ANTHROPIC_API_KEY` is configured.
+    3. `settings.DEFAULT_MODEL` (e.g., local Ollama, Groq, OpenRouter, or Fake).
     """
-    from core.llm import _MODEL_TABLE, get_model
+    from core.llm import _MODEL_TABLE, get_deterministic_model
     from core.settings import settings
-    from schema.models import AnthropicModelName
+    from schema.models import AnthropicModelName, OllamaModelName
 
     requested = model_name or os.getenv("EVALUATION_LLM")
     if requested:
         for enum_member, value in _MODEL_TABLE.items():
             if requested in (value, str(enum_member)):
-                return get_model(enum_member), value
+                return get_deterministic_model(enum_member), value
         if requested.startswith("claude-"):
             return ChatAnthropic(model_name=requested), requested
+        if settings.OLLAMA_MODEL and requested == settings.OLLAMA_MODEL:
+            return get_deterministic_model(OllamaModelName.OLLAMA_GENERIC), requested
         raise ValueError(f"Unsupported evaluation model: {requested}")
 
-    if settings.ANTHROPIC_API_KEY:
-        return get_model(AnthropicModelName.SONNET_5), AnthropicModelName.SONNET_5.value
+    if settings.ANTHROPIC_API_KEY and not settings.USE_FAKE_MODEL:
+        return get_deterministic_model(
+            AnthropicModelName.SONNET_5
+        ), AnthropicModelName.SONNET_5.value
 
     if settings.DEFAULT_MODEL is None:
-        raise ValueError("No evaluation model available. Configure ANTHROPIC_API_KEY or DEFAULT_MODEL.")
-    return get_model(settings.DEFAULT_MODEL), str(settings.DEFAULT_MODEL.value)
+        raise ValueError("No evaluation model available. Configure OLLAMA_MODEL or an API key.")
+    display = (
+        settings.OLLAMA_MODEL
+        if settings.DEFAULT_MODEL == OllamaModelName.OLLAMA_GENERIC and settings.OLLAMA_MODEL
+        else str(settings.DEFAULT_MODEL.value)
+    )
+    return get_deterministic_model(settings.DEFAULT_MODEL), display
 
 
 class Evaluator:
@@ -83,8 +92,10 @@ class Evaluator:
     ) -> None:
         if judge_model is not None:
             self.judge_model = judge_model
-            self.model_name = model_name or getattr(judge_model, "model", None) or getattr(
-                judge_model, "model_name", "custom-judge"
+            self.model_name = (
+                model_name
+                or getattr(judge_model, "model", None)
+                or getattr(judge_model, "model_name", "custom-judge")
             )
         else:
             self.judge_model, self.model_name = resolve_judge_model(model_name)

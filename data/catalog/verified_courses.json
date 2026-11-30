@@ -1,0 +1,200 @@
+[
+  {
+    "id": "res_langgraph_docs",
+    "skill": "LangGraph",
+    "title": "LangGraph Quickstart & Stateful Workflows",
+    "provider": "LangChain Official Docs",
+    "format": "Official Docs",
+    "duration": "1.5 hrs",
+    "url": "https://langchain-ai.github.io/langgraph/tutorials/introduction/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Step-by-step official documentation covering state graphs, conditional routing, checkpoints, and human review interrupts."
+  },
+  {
+    "id": "res_langgraph_academy",
+    "skill": "LangGraph",
+    "title": "Introduction to LangGraph (Free Course)",
+    "provider": "LangChain Academy",
+    "format": "Course",
+    "duration": "4 hrs",
+    "url": "https://academy.langchain.com/courses/intro-to-langgraph",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Hands-on Python notebooks building routers, memory-backed assistants, and structured review loops."
+  },
+  {
+    "id": "res_llm_evals_anthropic",
+    "skill": "LLM Evals",
+    "title": "Develop Tests & Automated Evaluation Suites",
+    "provider": "Anthropic Documentation",
+    "format": "Official Docs",
+    "duration": "1 hr",
+    "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/develop-tests",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Practical guide to building frozen evaluation datasets, automated graders, and accuracy rubrics."
+  },
+  {
+    "id": "res_llm_evals_ragas",
+    "skill": "LLM Evals",
+    "title": "Retrieval Evaluation: Faithfulness & Context Recall",
+    "provider": "Ragas Official Docs",
+    "format": "Hands-on Guide",
+    "duration": "2 hrs",
+    "url": "https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Measure retrieval precision, answer faithfulness, and groundedness on repeatable test sets."
+  },
+  {
+    "id": "res_prompt_guardrails",
+    "skill": "Prompt Guardrails",
+    "title": "Mitigate Prompt Injections & Input Manipulation",
+    "provider": "OWASP GenAI Security Guide",
+    "format": "Official Docs",
+    "duration": "1.5 hrs",
+    "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Defensive patterns for isolating untrusted external text as data and validating outputs before display."
+  },
+  {
+    "id": "res_kubernetes_basics",
+    "skill": "Kubernetes",
+    "title": "Learn Kubernetes Basics (Interactive Modules)",
+    "provider": "Kubernetes Official Docs",
+    "format": "Hands-on Guide",
+    "duration": "3 hrs",
+    "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Container deployments, pods, health probes, and scaling Python FastAPI workloads from Docker into Kubernetes."
+  },
+  {
+    "id": "res_otel_python",
+    "skill": "OpenTelemetry",
+    "title": "OpenTelemetry Python Instrumentation Guide",
+    "provider": "OpenTelemetry Official Docs",
+    "format": "Official Docs",
+    "duration": "1.5 hrs",
+    "url": "https://opentelemetry.io/docs/languages/python/getting-started/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Instrumenting FastAPI and retrieval spans for p95 latency tracking without logging sensitive personal fields."
+  },
+  {
+    "id": "res_fastapi_tutorial",
+    "skill": "FastAPI",
+    "title": "FastAPI Official User Guide & Async Endpoints",
+    "provider": "FastAPI Official Docs",
+    "format": "Official Docs",
+    "duration": "2 hrs",
+    "url": "https://fastapi.tiangolo.com/tutorial/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Build type-safe async REST endpoints, Pydantic validation models, and dependency injection."
+  },
+  {
+    "id": "res_langchain_rag",
+    "skill": "RAG",
+    "title": "Build a Retrieval-Augmented Generation App",
+    "provider": "LangChain Official Docs",
+    "format": "Hands-on Guide",
+    "duration": "2 hrs",
+    "url": "https://python.langchain.com/docs/tutorials/rag/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Document loading, chunking, embedding indexing, and grounded citation retrieval."
+  },
+  {
+    "id": "res_docker_python",
+    "skill": "Docker",
+    "title": "Containerize a Python Application",
+    "provider": "Docker Official Docs",
+    "format": "Official Docs",
+    "duration": "1.5 hrs",
+    "url": "https://docs.docker.com/language/python/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Multi-stage Dockerfiles, health checks, and Compose setups for Python microservices."
+  },
+  {
+    "id": "res_pytest_docs",
+    "skill": "Pytest",
+    "title": "Pytest Getting Started & Fixtures Guide",
+    "provider": "Pytest Official Docs",
+    "format": "Official Docs",
+    "duration": "1.5 hrs",
+    "url": "https://docs.pytest.org/en/stable/getting-started.html",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Writing isolated unit and integration test suites with fixtures and monkeypatching."
+  },
+  {
+    "id": "res_pgvector_docs",
+    "skill": "pgvector",
+    "title": "pgvector Vector Similarity Search in PostgreSQL",
+    "provider": "pgvector Official Repo",
+    "format": "Official Docs",
+    "duration": "1 hr",
+    "url": "https://github.com/pgvector/pgvector",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Indexing, HNSW/IVFFlat tuning, and hybrid SQL + vector filtering in PostgreSQL."
+  },
+  {
+    "id": "res_qdrant_docs",
+    "skill": "Qdrant",
+    "title": "Qdrant Quickstart & Hybrid Filtering",
+    "provider": "Qdrant Official Docs",
+    "format": "Official Docs",
+    "duration": "1 hr",
+    "url": "https://qdrant.tech/documentation/quickstart/",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Vector collections, payload filtering, and sparse-dense hybrid retrieval with Python."
+  },
+  {
+    "id": "res_aws_ecs",
+    "skill": "AWS",
+    "title": "Amazon ECS Getting Started on AWS Fargate",
+    "provider": "AWS Official Docs",
+    "format": "Official Docs",
+    "duration": "2 hrs",
+    "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/getting-started-fargate.html",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Deploying containerized Python services on serverless AWS Fargate with Secrets Manager."
+  },
+  {
+    "id": "res_kafka_quickstart",
+    "skill": "Kafka",
+    "title": "Apache Kafka Official Quickstart",
+    "provider": "Apache Kafka Docs",
+    "format": "Official Docs",
+    "duration": "1.5 hrs",
+    "url": "https://kafka.apache.org/quickstart",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Event streaming topics, producers, consumers, and asynchronous ingestion pipelines."
+  },
+  {
+    "id": "res_pytorch_tutorials",
+    "skill": "PyTorch",
+    "title": "PyTorch Learn the Basics",
+    "provider": "PyTorch Official Docs",
+    "format": "Course",
+    "duration": "3 hrs",
+    "url": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Tensors, autograd, DataLoaders, and model evaluation fundamentals."
+  },
+  {
+    "id": "res_langfuse_docs",
+    "skill": "Observability",
+    "title": "Langfuse Tracing & LLM Evaluation Guide",
+    "provider": "Langfuse Official Docs",
+    "format": "Official Docs",
+    "duration": "1 hr",
+    "url": "https://langfuse.com/docs/tracing",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Capturing LangChain and LangGraph traces, token costs, and online quality scores."
+  },
+  {
+    "id": "res_typescript_handbook",
+    "skill": "TypeScript",
+    "title": "The TypeScript Handbook",
+    "provider": "TypeScript Official Docs",
+    "format": "Official Docs",
+    "duration": "2.5 hrs",
+    "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+    "verifiedDate": "Verified Nov 2026",
+    "summary": "Strict interfaces, discriminated unions, and type-safe API client patterns."
+  }
+]

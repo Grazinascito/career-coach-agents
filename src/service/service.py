@@ -8,6 +8,7 @@ from typing import Annotated, Any
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from fastapi.routing import APIRoute
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -30,7 +31,9 @@ from langsmith import uuid7
 
 from agents import DEFAULT_AGENT, AgentGraph, get_agent, get_all_agent_info, load_agent
 from core import settings
+from core.telemetry import CostTelemetryCallbackHandler
 from memory import initialize_database, initialize_store
+from rag.vectorstore import get_vector_store
 from schema import (
     ChatHistory,
     ChatHistoryInput,
@@ -44,6 +47,7 @@ from schema import (
     UserThreadsInput,
 )
 from service.agui import router as agui_router
+from service.career_routes import career_router
 from service.threads import list_user_threads
 from service.utils import (
     convert_message_content_to_string,
@@ -52,6 +56,7 @@ from service.utils import (
     messages_from_checkpoint,
     remove_tool_calls,
 )
+from storage.career_db import get_career_db
 
 warnings.filterwarnings("ignore", category=LangChainBetaWarning)
 logger = logging.getLogger(__name__)
@@ -91,6 +96,11 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
             if hasattr(store, "setup"):  # ignore: union-attr
                 await store.setup()
 
+            # Set up Career Coach persistent storage & Chroma RAG collections
+            career_db = get_career_db()
+            await career_db.setup()
+            get_vector_store().ensure_seeded()
+
             if not settings.AUTH_SECRET:
                 logger.warning(
                     "AUTH_SECRET is not configured — all API endpoints are unauthenticated. "
@@ -119,9 +129,17 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 
 app = FastAPI(lifespan=lifespan, generate_unique_id_function=custom_generate_unique_id)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 router = APIRouter(dependencies=[Depends(verify_bearer)])
 # AG-UI protocol endpoints inherit the same bearer auth - see service/agui.py
 router.include_router(agui_router)
+router.include_router(career_router)
 
 
 @router.get("/info")
@@ -152,7 +170,9 @@ async def _handle_input(
         ensure_model_available(user_input.model)
         configurable["model"] = user_input.model
 
-    callbacks: list[Any] = []
+    callbacks: list[Any] = [
+        CostTelemetryCallbackHandler(user_id=user_id, agent_name=agent_id, db=get_career_db())
+    ]
     if settings.LANGFUSE_TRACING:
         # Initialize Langfuse CallbackHandler for Langchain (tracing)
         langfuse_handler = CallbackHandler()

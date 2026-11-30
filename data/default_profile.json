@@ -1,0 +1,60 @@
+{
+  "userId": "camila_rocha",
+  "name": "Camila Rocha",
+  "headline": "Software Engineer transitioning into AI Engineering",
+  "location": "São Paulo, Brazil (Remote)",
+  "currentResumeFileName": "Camila_Rocha_AI_Engineer_2026.pdf",
+  "rawResumeText": "CAMILA ROCHA\nBackend & AI Transition Engineer\nCPF: 123.456.789-00 | Phone: +55 (11) 98765-4321 | Email: camila.rocha@email.com\nAddress: Rua Augusta, 1420 - Consolação, São Paulo, SP\n\nSUMMARY\nSoftware Engineer with 5 years building Python APIs and production data pipelines, transitioning into applied AI engineering with LangChain, vector search (pgvector/Qdrant), and automated evaluation pipelines.\n\nEXPERIENCE\nSenior Backend Engineer — Veloce Commerce (2023 – Present)\n- Designed and launched a Customer Triage Pipeline in Python using FastAPI, LangChain, and pgvector, reducing average support ticket triage time by 38% across 14,000 monthly tickets.\n- Implemented automatic personal-data redaction middleware for customer transcripts before storing analytics records.\n- Built an E-commerce Demand Forecasting API serving 420 req/min with Pytest integration suites and Docker deployments on AWS ECS.\n\nSoftware Engineer — NovaPay Labs (2021 – 2023)\n- Engineered a FastAPI Event Ingestion Service processing 1.2M daily webhook events with PostgreSQL, Redis, and structured OpenTelemetry tracing.\n- Collaborated with data scientists to deploy Python batch scoring pipelines and automated regression checks in GitHub Actions.\n\nSKILLS\nPython, FastAPI, LangChain, RAG, pgvector, Qdrant, PostgreSQL, Docker, TypeScript, React, Pytest, AWS ECS, GitHub Actions, SQL, REST APIs\n\nEDUCATION\nB.S. in Computer Science — University of São Paulo (USP)",
+  "skills": [
+    "Python",
+    "FastAPI",
+    "LangChain",
+    "RAG",
+    "pgvector",
+    "Qdrant",
+    "PostgreSQL",
+    "Docker",
+    "TypeScript",
+    "Pytest",
+    "AWS",
+    "SQL"
+  ],
+  "projects": [
+    {
+      "id": "proj_rag_triage",
+      "name": "Customer Triage Pipeline",
+      "role": "Lead Backend Engineer at Veloce Commerce",
+      "period": "2024 – Present",
+      "summary": "Built an end-to-end document retrieval pipeline indexing 48k internal support docs in pgvector with LangChain routing and automated citation checks.",
+      "verifiedMetrics": "Cut median support ticket triage time by 38% across 14,000 monthly tickets with zero fabricated policy citations.",
+      "skills": ["Python", "LangChain", "RAG", "FastAPI", "pgvector"],
+      "resumeExcerpt": "Designed and launched a Customer Triage Pipeline in Python using FastAPI, LangChain, and pgvector, reducing average support ticket triage time by 38% across 14,000 monthly tickets."
+    },
+    {
+      "id": "proj_demand_api",
+      "name": "E-commerce Demand Forecasting API",
+      "role": "Backend Engineer at Veloce Commerce",
+      "period": "2023 – 2024",
+      "summary": "Productionized Python forecasting endpoints with strict schema validation, Pytest regression coverage, and Docker containers on AWS ECS.",
+      "verifiedMetrics": "Sustained 420 req/min at 99.94% uptime and caught 3 schema drift regressions pre-release.",
+      "skills": ["Python", "FastAPI", "Docker", "Pytest", "AWS"],
+      "resumeExcerpt": "Built an E-commerce Demand Forecasting API serving 420 req/min with Pytest integration suites and Docker deployments on AWS ECS."
+    },
+    {
+      "id": "proj_event_ingest",
+      "name": "FastAPI Event Ingestion Service",
+      "role": "Software Engineer at NovaPay Labs",
+      "period": "2021 – 2023",
+      "summary": "High-throughput webhook ingestion service backed by PostgreSQL, Redis, and automatic personal-data redaction prior to analytics storage.",
+      "verifiedMetrics": "Processed 1.2M daily webhook events with p95 latency under 85ms and 100% privacy redaction coverage.",
+      "skills": ["Python", "FastAPI", "PostgreSQL", "Redis", "Privacy Redaction"],
+      "resumeExcerpt": "Engineered a FastAPI Event Ingestion Service processing 1.2M daily webhook events with PostgreSQL, Redis, and structured OpenTelemetry tracing."
+    }
+  ],
+  "constraints": {
+    "workModel": "Remote",
+    "seniority": "Mid-level",
+    "requiredStack": ["Python"],
+    "minSalaryUsd": 80000
+  }
+}

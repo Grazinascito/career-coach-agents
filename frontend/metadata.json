@@ -1,0 +1,6 @@
+{
+  "name": "PathPulse",
+  "description": "Career coaching and job searching workspace with specialist AI avatars, ATS resume diagnostics, verified study tracks, rubric-based mock interviews, and transparent preference memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

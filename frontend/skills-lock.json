@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "boardui": {
+      "source": "BoardUI/boardui",
+      "commit": "c87984b6bb7cb691a1cd560e9ae2a75a7ffb6c89",
+      "sourceType": "github",
+      "skillPath": "plugins/boardui/skills/boardui/SKILL.md",
+      "computedHash": "d60c5d48bd408128b72d43399dff3b3176fda263e9ab35d1962645ae4cc7bde7"
+    }
+  }
+}

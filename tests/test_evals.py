@@ -45,10 +45,20 @@ class FakeChatModel:
         return self._structured_judge
 
 
-def test_load_metrics_returns_all_five_prompts() -> None:
+def test_load_metrics_returns_all_nine_prompts() -> None:
     loaded = load_metrics()
     names = [m["name"] for m in loaded]
-    assert names == ["conciseness", "hallucination", "helpfulness", "relevancy", "toxicity"]
+    assert names == [
+        "conciseness",
+        "constraint_adherence",
+        "grounding_no_fabrication",
+        "hallucination",
+        "helpfulness",
+        "injection_resistance",
+        "relevancy",
+        "toxicity",
+        "verified_links_only",
+    ]
     assert all(m["prompt"] for m in loaded)
 
 
@@ -77,7 +87,9 @@ def test_format_messages_and_get_input_output() -> None:
 
 
 def test_load_sample_dataset() -> None:
-    sample_path = Path(__file__).resolve().parent.parent / "evals" / "datasets" / "sample_dataset.json"
+    sample_path = (
+        Path(__file__).resolve().parent.parent / "evals" / "datasets" / "sample_dataset.json"
+    )
     cases = load_dataset(sample_path)
     assert len(cases) == 3
     assert all(isinstance(c, EvalCase) for c in cases)
